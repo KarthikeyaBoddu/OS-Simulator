@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Producer-Consumer Problem Simulator</title>
+    <link rel="stylesheet" href="producer_consumer.css">
+</head>
+<body>
+    <header>
+        <h1>Producer-Consumer Problem Simulator</h1>
+    </header>
+    <main>
+        <div class="controls">
+            <label for="numProducers">Number of Producers:</label>
+            <input type="number" id="numProducers" min="1" value="2">
+            <label for="numConsumers">Number of Consumers:</label>
+            <input type="number" id="numConsumers" min="1" value="2">
+            <button id="updateProcesses">Update Processes</button>
+        </div>
+        <div class="simulation-container">
+            <div class="producer">
+                <h2>Producers</h2>
+                <div id="producerButtons">
+                    <!-- Producer buttons will be dynamically added -->
+                </div>
+                <div id="producerHistory">
+                    <!-- Producer history will be displayed here -->
+                </div>
+            </div>
+            <div class="buffer" id="buffer">
+                <!-- Buffer slots will be dynamically updated -->
+            </div>
+            <div class="consumer">
+                <h2>Consumers</h2>
+                <div id="consumerButtons">
+                    <!-- Consumer buttons will be dynamically added -->
+                </div>
+                <div id="consumerHistory">
+                    <!-- Consumer history will be displayed here -->
+                </div>
+            </div>
+        </div>
+        <div id="status" class="status">Ready to simulate Producer-Consumer Problem.</div>
+    </main>
+    <section class="description">
+        <h2>About the Producer-Consumer Problem</h2>
+        <ul>
+            <li>The Producer-Consumer Problem is a classic synchronization problem in operating systems.</li>
+            <li>It involves a shared buffer that is used by producers to store items and by consumers to retrieve items.</li>
+            <li>The problem ensures that:
+                <ul>
+                    <li>Producers do not add items to the buffer when it is full.</li>
+                    <li>Consumers do not remove items from the buffer when it is empty.</li>
+                    <li>Producers and consumers operate concurrently without conflicts.</li>
+                </ul>
+            </li>
+            <li>This simulator demonstrates the behavior of producers and consumers in a shared environment.</li>
+        </ul>
+    </section>
+    <script src="producer_consumer.js"></script>
+</body>
+</html>

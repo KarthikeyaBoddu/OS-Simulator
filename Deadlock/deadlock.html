@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deadlock Management Simulator</title>
+  <link rel="stylesheet" href="deadlock.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Initial Setup Form -->
+    <div id="initial-setup-form">
+      <h1>Deadlock Management Simulator</h1>
+      
+      <div class="theory-section">
+        <h2>Understanding Deadlock</h2>
+        <p>A deadlock is a situation in which two or more competing actions are waiting for the other to finish, and thus neither ever does. In operating systems, deadlocks occur when processes are granted exclusive access to resources.</p>
+        
+        <h3>Four Necessary Conditions for Deadlock</h3>
+        <ul>
+          <li><strong>Mutual Exclusion:</strong> At least one resource must be held in a non-shareable mode.</li>
+          <li><strong>Hold and Wait:</strong> A process holding resources can request more resources.</li>
+          <li><strong>No Preemption:</strong> Resources cannot be forcibly taken from processes.</li>
+          <li><strong>Circular Wait:</strong> A circular chain of processes exists, each waiting for a resource held by the next.</li>
+        </ul>
+        
+        <h3>Deadlock Strategies</h3>
+        <ul>
+          <li><strong>Deadlock Prevention:</strong> Ensure at least one of the four conditions cannot hold.</li>
+          <li><strong>Deadlock Avoidance:</strong> Make careful resource allocation decisions (Banker's Algorithm).</li>
+          <li><strong>Deadlock Detection:</strong> Allow deadlocks to occur, then detect and recover.</li>
+          <li><strong>Deadlock Ignorance:</strong> Pretend deadlocks never occur (used in many systems).</li>
+        </ul>
+      </div>
+      
+      <div class="setup-form">
+        <div class="form-group">
+          <label for="algorithm-type">Algorithm Type:</label>
+          <select id="algorithm-type">
+            <option value="bankers">Banker's Algorithm</option>
+            <option value="rag">Resource Allocation Graph</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="process-count">Number of Processes:</label>
+          <input type="number" id="process-count" min="1" value="3">
+        </div>
+        <div class="form-group">
+          <label for="resource-count">Number of Resources:</label>
+          <input type="number" id="resource-count" min="1" value="3">
+        </div>
+        <button id="start-simulation" class="btn btn-primary">Start Simulation</button>
+      </div>
+    </div>
+
+    <!-- Banker's Algorithm Container -->
+    <div id="simulator-container" style="display: none;">
+      <h1>Banker's Algorithm Simulator</h1>
+      
+      <div class="algorithm-tabs">
+        <button class="tab-btn active" data-tab="avoidance">Deadlock Avoidance</button>
+        <button class="tab-btn" data-tab="detection">Deadlock Detection</button>
+      </div>
+      
+      <div class="tab-content" id="avoidance-tab">
+        <p class="algorithm-description">
+          <strong>Banker's Algorithm</strong> is a deadlock avoidance algorithm that ensures the system never enters an unsafe state where deadlock might occur.
+          It tests each resource request for safety before granting it.
+        </p>
+      </div>
+      
+      <div class="tab-content hidden" id="detection-tab">
+        <p class="algorithm-description">
+          <strong>Deadlock Detection</strong> allows resource allocation without restrictions but periodically checks if deadlock has occurred.
+          If deadlock is detected, recovery actions can be taken.
+        </p>
+      </div>
+      
+      <div id="controls">
+        <button id="add-process" class="btn">Add Process</button>
+        <button id="add-resource" class="btn">Add Resource</button>
+        <button id="check-safe" class="btn btn-primary">Check Safe State</button>
+        <button id="detect-deadlock" class="btn btn-warning" style="display: none;">Detect Deadlock</button>
+        <button id="reset" class="btn btn-danger">Reset</button>
+      </div>
+
+      <div id="resource-allocation-table"></div>
+      <div id="request-form"></div>
+      <div id="result-area"></div>
+      <div id="visualization"></div>
+    </div>
+
+    <!-- Resource Allocation Graph Container -->
+    <div id="rag-container" style="display: none;">
+      <h1>Resource Allocation Graph Simulator</h1>
+      
+      <div class="algorithm-tabs">
+        <button class="tab-btn active" data-tab="rag-avoidance">Deadlock Avoidance</button>
+        <button class="tab-btn" data-tab="rag-detection">Deadlock Detection</button>
+      </div>
+      
+      <div class="tab-content" id="rag-avoidance-tab">
+        <p class="algorithm-description">
+          <strong>RAG-based Avoidance</strong> uses the resource allocation graph with claim edges to test if granting a request would lead to potential deadlock.
+          Safety is determined by checking if a resource allocation would create cycles in the graph.
+        </p>
+      </div>
+      
+      <div class="tab-content hidden" id="rag-detection-tab">
+        <p class="algorithm-description">
+          <strong>RAG-based Detection</strong> looks for cycles in the resource allocation graph that indicate deadlock.
+          If a cycle is found involving both processes and resources, deadlock exists.
+        </p>
+      </div>
+
+      <div id="rag-controls">
+        <button id="add-rag-process" class="btn">Add Process</button>
+        <button id="add-rag-resource" class="btn">Add Resource</button>
+        <button id="add-claim-edge" class="btn">Add Claim Edge</button>
+        <button id="add-request-edge" class="btn">Add Request Edge</button>
+        <button id="add-allocation-edge" class="btn">Add Allocation Edge</button>
+        <button id="check-rag-safe" class="btn btn-primary">Check Safe State</button>
+        <button id="detect-rag-deadlock" class="btn btn-warning" style="display: none;">Detect Deadlock</button>
+        <button id="reset-rag" class="btn btn-danger">Reset</button>
+      </div>
+
+      <div id="rag-canvas-container">
+        <div id="rag-canvas"></div>
+      </div>
+
+      <div id="rag-editor">
+        <div id="rag-edge-list"></div>
+        <div id="rag-edge-form"></div>
+      </div>
+
+      <div id="rag-result-area"></div>
+    </div>
+  </div>
+
+  <div id="debug-output" style="display: none; margin-top: 20px; padding: 10px; background-color: #f8f9fa; border: 1px solid #ddd;"></div>
+
+  <script src="deadlock.js"></script>
+  <script>
+    window.onerror = function(message, source, lineno, colno, error) {
+      console.error('JavaScript error:', error);
+      
+      const debugOutput = document.getElementById('debug-output');
+      if (debugOutput) {
+        debugOutput.style.display = 'block';
+        debugOutput.innerHTML += `<p>Error: ${message} at line ${lineno}</p>`;
+      }
+      return false;
+    };
+  </script>
+</body>
+</html>

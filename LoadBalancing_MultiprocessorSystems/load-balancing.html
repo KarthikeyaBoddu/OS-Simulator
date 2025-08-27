@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Load Balancing Algorithms Simulation</title>
+  <link rel="stylesheet" href="load-balancing.css">
+</head>
+<body>
+  <header>
+    <h1>Load Balancing in Multiprocessor Systems</h1>
+  </header>
+  <main>
+    <section id="introduction">
+      <h2>Introduction to Load Balancing</h2>
+      <p>Load balancing is a critical aspect of multiprocessor and distributed systems that ensures efficient distribution of workloads across multiple processors or computing resources.</p>
+      
+      <h3>What is Load Balancing?</h3>
+      <p>Load balancing refers to the process of distributing a set of tasks or processes across multiple processors to optimize resource use, maximize throughput, minimize response time, and avoid overload of any single resource.</p>
+    </section>
+
+    <section id="algorithms">
+      <h2>Load Balancing Algorithms</h2>
+
+      <div class="algorithm">
+        <h3>1. Round Robin</h3>
+        <p>The simplest load balancing algorithm that distributes tasks equally to each processor in circular order without considering the current load state.</p>
+        
+        <div class="algorithm-details">
+          <div class="algorithm-pros">
+            <h4>Advantages:</h4>
+            <ul>
+              <li>Simple to implement</li>
+              <li>No overhead of collecting load information</li>
+              <li>Works well with homogeneous tasks and processors</li>
+            </ul>
+          </div>
+          
+          <div class="algorithm-cons">
+            <h4>Disadvantages:</h4>
+            <ul>
+              <li>Doesn't consider current processor load</li>
+              <li>Can lead to imbalance with heterogeneous tasks</li>
+              <li>Not optimal for tasks with varying execution times</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="algorithm">
+        <h3>2. Least Connections</h3>
+        <p>Directs new tasks to the processor with the fewest active connections or tasks. This approach considers current load when making assignment decisions.</p>
+        
+        <div class="algorithm-details">
+          <div class="algorithm-pros">
+            <h4>Advantages:</h4>
+            <ul>
+              <li>Better distribution than round robin</li>
+              <li>Adapts to varying task lengths</li>
+              <li>Works well with heterogeneous processors</li>
+            </ul>
+          </div>
+          
+          <div class="algorithm-cons">
+            <h4>Disadvantages:</h4>
+            <ul>
+              <li>Requires tracking active tasks</li>
+              <li>Doesn't consider task complexity or processor speed</li>
+              <li>Can be suboptimal if tasks have very different resource requirements</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="algorithm">
+        <h3>3. Weighted Round Robin</h3>
+        <p>An extension of round robin that assigns tasks to processors based on predefined weights that typically represent processing capacity.</p>
+        
+        <div class="algorithm-details">
+          <div class="algorithm-pros">
+            <h4>Advantages:</h4>
+            <ul>
+              <li>Accounts for different processor capabilities</li>
+              <li>Better utilization of high-performance processors</li>
+              <li>Still relatively simple to implement</li>
+            </ul>
+          </div>
+          
+          <div class="algorithm-cons">
+            <h4>Disadvantages:</h4>
+            <ul>
+              <li>Requires knowledge of processor capabilities</li>
+              <li>Static weights may not reflect current conditions</li>
+              <li>Doesn't adapt to changing workloads</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulation">
+      <h2>Load Balancing Simulation</h2>
+      <div class="simulation-controls">
+        <div class="input-group">
+          <label for="algorithm">Algorithm:</label>
+          <select id="algorithm">
+            <option value="round-robin">Round Robin</option>
+            <option value="least-connections">Least Connections</option>
+            <option value="weighted-rr">Weighted Round Robin</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="processors">Number of Processors:</label>
+          <input type="number" id="processors" min="1" max="10" value="4">
+        </div>
+        <div class="input-group">
+          <label for="processor-weights">Processor Weights (comma-separated):</label>
+          <input type="text" id="processor-weights" value="1,1,2,1" placeholder="Leave empty for equal weights">
+        </div>
+        <div class="input-group">
+          <label for="task-list">Task List (comma-separated durations):</label>
+          <input type="text" id="task-list" value="5,3,7,2,4,6,1,8,3,5">
+          <button id="random-tasks" type="button">Random</button>
+        </div>
+        <div class="input-group buttons">
+          <button id="run-simulation" type="button">Run Simulation</button>
+          <button id="step-simulation" type="button">Step Through</button>
+          <button id="reset-simulation" type="button">Reset</button>
+        </div>
+      </div>
+      <div class="simulation-results">
+        <div class="visualization">
+          <h3>Algorithm Visualization</h3>
+          <div id="visualization-container"></div>
+          <div id="stats-container"></div>
+        </div>
+        <div class="details">
+          <h3>Simulation Details</h3>
+          <div id="details-container"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>Created for educational purposes - Load Balancing Algorithms Simulation</p>
+  </footer>
+  <script src="load-balancing.js"></script>
+</body>
+</html>
